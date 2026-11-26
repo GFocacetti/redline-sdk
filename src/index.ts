@@ -24,7 +24,7 @@ class Bootstrap {
 		window.MILLENNIUM_LOADER_BUILD_DATE = process.env.MILLENNIUM_LOADER_BUILD_DATE || 'unknown';
 
 		this.logger = new Logger('SDK');
-		this.logger.log('Loading Millennium Software Development Kit...');
+		this.logger.log('Loading Redline Software Development Kit...');
 	}
 
 	async loadMillennium() {

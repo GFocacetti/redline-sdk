@@ -71,7 +71,7 @@ const getTabs = async () => {
 	if (tabsComponent) return tabsComponent;
 	// @ts-ignore
 	while (!window?.DeckyPluginLoader?.routerHook?.routes) {
-		console.debug('[Millennium:Tabs]: Waiting for Millennium router...');
+		console.debug('[Redline:Tabs]: Waiting for Redline router...');
 		await sleep(500);
 	}
 	return (tabsComponent = fakeRenderComponent(

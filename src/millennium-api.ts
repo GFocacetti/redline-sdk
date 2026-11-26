@@ -92,7 +92,7 @@ class FFI_Binder {
 
 	async call(payloadType: IpcMethod, pluginName: string, methodName: string | number, argumentList: any, callSite?: Error, raw?: boolean): Promise<any> {
 		if (typeof (window as any).__private_millennium_ffi_do_not_use__ !== 'function') {
-			console.error("Millennium FFI is not available in this context. To use the FFI, make sure you've selected the 'millennium' context");
+			console.error("Redline FFI is not available in this context. To use the FFI, make sure you've selected the 'millennium' context");
 			return;
 		}
 
@@ -120,7 +120,7 @@ class FFI_Binder {
 	__handleResponse(requestId: number, response: ResponsePayload) {
 		const pending = this.pendingRequests.get(requestId);
 		if (!pending) {
-			console.warn('[Millennium] No pending request for', requestId, response);
+			console.warn('[Redline] No pending request for', requestId, response);
 			return;
 		}
 
@@ -239,7 +239,7 @@ const _pluginConfigListeners = new Map<string, Set<ConfigChangeCallback>>();
 		const value = JSON.parse(valueJson);
 		listeners.forEach((cb) => cb(key, value));
 	} catch (e) {
-		console.error('[Millennium] Config change error:', e);
+		console.error('[Redline] Config change error:', e);
 	}
 };
 

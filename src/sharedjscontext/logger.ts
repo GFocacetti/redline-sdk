@@ -26,7 +26,7 @@ export class Logger {
 	error: (...args: any[]) => void;
 	// group: (...args: any[]) => void;
 
-	constructor(name: string, moduleName = 'Millennium') {
+	constructor(name: string, moduleName = 'Redline') {
 		this.log = console.log.bind(console, ...format(moduleName, name, styles.name));
 		this.debug = console.debug.bind(console, ...format(moduleName, name, styles.debug));
 		this.warn = console.warn.bind(console, ...format(moduleName, name, styles.warn));

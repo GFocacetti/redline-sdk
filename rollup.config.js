@@ -1,5 +1,4 @@
 import fs from 'fs';
-import path from 'path';
 import del from 'rollup-plugin-del';
 import replace from '@rollup/plugin-replace';
 import resolve from '@rollup/plugin-node-resolve';
@@ -68,16 +67,13 @@ export default {
 		}),
 		terser(),
 		{
-			name: 'file-sourcemap-urls',
+			// The maps stay next to the build for debugging; the files shipped with Redline name none, so they
+			// carry no path of the machine that built them
+			name: 'no-sourcemap-urls',
 			generateBundle(options, bundle) {
-				const outDir = path.resolve(options.dir || path.dirname(options.file || ''));
-				for (const [fileName, chunk] of Object.entries(bundle)) {
+				for (const chunk of Object.values(bundle)) {
 					if (chunk.type === 'chunk' && chunk.code) {
-						const absMapPath = path.resolve(outDir, fileName + '.map').replace(/\\/g, '/');
-						chunk.code = chunk.code.replace(
-							/\/\/# sourceMappingURL=\S+\s*$/,
-							`//# sourceMappingURL=file:///${absMapPath}`,
-						);
+						chunk.code = chunk.code.replace(/\n?\/\/# sourceMappingURL=\S+\s*$/, '\n');
 					}
 				}
 			},
